@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilihan Tata Letak Foto</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: "Plus Jakarta Sans"; }
+    .dropdown { display: none; }
+    .dropdown.show { display: block; }
+  </style>
+</head>
+
+<body class="bg-gray-100 h-full text-gray-900">
+
+<!-- ===== HEADER ===== -->
+<header class="w-full bg-white shadow-sm px-10 py-4 flex justify-between items-center">
+  <div class="flex items-center gap-3">
+    <div class="text-primary text-xl font-bold">📸</div>
+    <h1 class="text-lg font-extrabold">Photobox</h1>
+  </div>
+
+  <nav class="hidden md:flex gap-8 text-sm">
+    <a href="#" class="hover:text-primary">Home</a>
+    <a href="#" class="text-primary font-semibold">My Projects</a>
+    <a href="#" class="hover:text-primary">Pricing</a>
+    <a href="#" class="hover:text-primary">Help</a>
+  </nav>
+
+  <div class="hidden md:flex gap-2">
+    <button class="px-4 py-2 rounded-full bg-primary text-white font-bold">Save Project</button>
+    <button class="px-4 py-2 rounded-full bg-gray-200 font-semibold">Log Out</button>
+  </div>
+</header>
+
+
+<!-- ===== CONTENT WRAPPER ===== -->
+<div class="max-w-[1400px] mx-auto p-10">
+
+  <!-- Breadcrumb -->
+  <div class="text-sm mb-4 flex gap-2">
+    <a href="#" class="text-primary/60">Home</a> /
+    <a href="#" class="text-primary/60">New Project</a> /
+    <span class="font-semibold">Select Layout</span>
+  </div>
+
+  <!-- Title -->
+  <div class="mb-8">
+    <h2 class="text-4xl font-black mb-1">Pilih Tata Letak Foto Anda</h2>
+    <p class="text-primary/70">Pilih tata letak dan panduan pose untuk cetakan Anda.</p>
+  </div>
+
+  <div class="flex gap-10">
+
+    <!-- ===== LEFT SIDEBAR ===== -->
+    <aside class="w-64 hidden lg:block">
+
+      <h3 class="font-bold mb-2">Pilihan Tata Letak</h3>
+
+      <button id="layoutBtn"
+        class="w-full flex justify-between items-center bg-white px-4 py-3 rounded-lg shadow border">
+        <span class="flex gap-3 items-center">
+          <span class="material-symbols-outlined rotate-90">view_stream</span> 4 Foto
+        </span>
+        <span class="material-symbols-outlined">expand_more</span>
+      </button>
+
+      <!-- DROPDOWN -->
+      <div id="dropdownMenu"
+        class="dropdown bg-white border rounded-lg w-full mt-1 shadow">
+        
+        <a class="block px-4 py-2 hover:bg-gray-100">4 Foto (Strip Lebar)</a>
+        <a class="block px-4 py-2 hover:bg-gray-100">4 Foto (Strip Sedang)</a>
+        <a class="block px-4 py-2 hover:bg-gray-100">4 Foto (Strip Tipis)</a>
+        <a class="block px-4 py-2 hover:bg-gray-100">4 Foto (Grid 2x2)</a>
+        <a class="block px-4 py-2 hover:bg-gray-100">4 Foto (Grid Asimetris 1)</a>
+        <a class="block px-4 py-2 hover:bg-gray-100">4 Foto (Grid Asimetris 2)</a>
+      </div>
+
+    </aside>
+
+
+    <!-- ===== CENTER PREVIEW ===== -->
+    <main class="flex-1 flex justify-center">
+
+      <div class="flex flex-col items-center gap-6">
+
+        <!-- Layout Preview Box -->
+        <div class="w-72 bg-white rounded-xl shadow p-3 aspect-[1/2]">
+          <div class="flex flex-col gap-3 h-full">
+            ${[1,2,3,4].map(() => `
+              <div class="bg-gray-200 rounded flex-1 flex items-center justify-center hover:bg-gray-300 cursor-pointer">
+                <span class="material-symbols-outlined text-3xl text-gray-600">add_a_photo</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="text-center">
+          <p class="text-lg font-bold">Pratinjau Tata Letak Strip</p>
+          <p class="text-sm text-gray-500 mt-1 max-w-xs">
+            Klik pada slot untuk menambahkan foto Anda atau pilih panduan pose di sebelah kanan.
+          </p>
+        </div>
+
+      </div>
+
+    </main>
+
+
+    <!-- ===== RIGHT SIDEBAR ===== -->
+    <aside class="w-80 hidden lg:flex flex-col bg-white shadow rounded-xl p-5 gap-6 border">
+
+      <div>
+        <h3 class="font-bold">Tata Letak Strip Foto</h3>
+        <p class="text-sm text-gray-500 mt-1">Empat foto dalam satu strip vertikal.</p>
+      </div>
+
+      <div>
+        <h3 class="font-bold mb-3">Pilih Panduan Pose</h3>
+
+        <div class="grid grid-cols-2 gap-3">
+
+          <div class="flex flex-col items-center p-3 rounded-lg border-2 border-primary bg-primary/10 cursor-pointer">
+            <span class="material-symbols-outlined text-3xl text-primary">sentiment_very_satisfied</span>
+            <p class="text-xs font-semibold mt-1">Pose Lucu</p>
+          </div>
+
+          <div class="flex flex-col items-center p-3 rounded-lg border hover:bg-primary/10 cursor-pointer">
+            <span class="material-symbols-outlined text-3xl">celebration</span>
+            <p class="text-xs mt-1">Pose Keren</p>
+          </div>
+
+          <div class="flex flex-col items-center p-3 rounded-lg border hover:bg-primary/10 cursor-pointer">
+            <span class="material-symbols-outlined text-3xl">groups</span>
+            <p class="text-xs mt-1">Pose Grup</p>
+          </div>
+
+          <div class="flex flex-col items-center p-3 rounded-lg border hover:bg-primary/10 cursor-pointer">
+            <span class="material-symbols-outlined text-3xl">favorite</span>
+            <p class="text-xs mt-1">Pose Pasangan</p>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="mt-auto flex flex-col gap-3">
+        <button class="rounded-full bg-primary text-white py-3 font-bold">Lanjutkan ke Pengeditan</button>
+        <button class="rounded-full bg-gray-200 py-3 font-bold">Kembali</button>
+      </div>
+
+    </aside>
+
+  </div>
+
+</div>
+
+<script>
+  // Dropdown Function
+  const btn = document.getElementById("layoutBtn");
+  const menu = document.getElementById("dropdownMenu");
+
+  btn.addEventListener("click", () => {
+    menu.classList.toggle("show");
+  });
+</script>
+
+</body>
+</html>
